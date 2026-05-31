@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI เพื่อเพิ่มประสิทธิภาพงานสหกรณ์ออมทรัพย์ครูตาก จำกัด</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --secondary: #14b8a6;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --soft-blue: #eff6ff;
+      --soft-teal: #ecfdf5;
+      --soft-amber: #fffbeb;
+      --soft-purple: #f5f3ff;
+      --radius: 22px;
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 800;
+      box-shadow: 0 12px 24px rgba(37,99,235,0.22);
+    }
+
+    .menu {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .menu a {
+      padding: 9px 12px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .menu a:hover {
+      background: var(--soft-blue);
+      color: var(--primary-dark);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(37,99,235,0.16), transparent 35%),
+        radial-gradient(circle at top right, rgba(20,184,166,0.18), transparent 30%),
+        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 70px 20px 55px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--soft-blue);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+    }
+
+    .lead {
+      font-size: 20px;
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 720px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 14px 26px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--primary-dark);
+      border: 1px solid var(--line);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 760px;
+    }
+
+    .meta-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .meta-card strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 18px;
+    }
+
+    .meta-card span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.86);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h2 {
+      margin: 0 0 14px;
+      font-size: 24px;
+    }
+
+    .timeline-mini {
+      display: grid;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 1px solid #eef2f7;
+    }
+
+    .num {
+      min-width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 34px 20px 80px;
+    }
+
+    section {
+      margin: 34px 0;
+      scroll-margin-top: 92px;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(22px, 4vw, 34px);
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 22px;
+    }
+
+    p { margin-top: 0; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .info-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .info-card.blue { background: var(--soft-blue); }
+    .info-card.teal { background: var(--soft-teal); }
+    .info-card.amber { background: var(--soft-amber); }
+    .info-card.purple { background: var(--soft-purple); }
+
+    .info-card h4 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #0f172a;
+    }
+
+    ul {
+      padding-left: 22px;
+      margin: 8px 0 0;
+    }
+
+    li { margin: 4px 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: white;
+    }
+
+    th, td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .prompt-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 18px;
+      border-radius: 20px;
+      margin: 12px 0;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .prompt-box pre {
+      white-space: pre-wrap;
+      margin: 0;
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 11px;
+      background: rgba(255,255,255,0.12);
+      color: white;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .copy-btn:hover { background: rgba(255,255,255,0.22); }
+
+    .workshop {
+      border-left: 6px solid var(--accent);
+      background: var(--soft-amber);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 20px;
+    }
+
+    .tool-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tool-link {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .prompt-library {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 34px 20px;
+      text-align: center;
+    }
+
+    .footer strong { color: white; }
+
+    .top-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: white;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(37,99,235,0.24);
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner, .grid-2, .grid-3, .prompt-library {
+        grid-template-columns: 1fr;
+      }
+      .meta-grid { grid-template-columns: 1fr; }
+      .nav-inner { align-items: flex-start; flex-direction: column; }
+      .menu { justify-content: flex-start; }
+      .section-head { flex-direction: column; }
+    }
+
+    @media print {
+      .nav, .top-btn, .copy-btn, .hero-actions { display: none; }
+      body { background: white; }
+      .section-card, .hero-card { box-shadow: none; }
+      section { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#home">
+        <div class="logo">AI</div>
+        <div>AI for Cooperatives</div>
+      </a>
+      <div class="menu">
+        <a href="#part1">AI คืออะไร</a>
+        <a href="#part2">Prompt</a>
+        <a href="#part3">NotebookLM</a>
+        <a href="#part4">สร้างสื่อ</a>
+        <a href="#part5">Vocalog/เสียง AI</a>
+        <a href="#prompts">คลัง Prompt</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home" class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badge">หลักสูตรอบรมเชิงปฏิบัติการ 2 ชั่วโมง</div>
+        <h1>AI เพื่อเพิ่มประสิทธิภาพงานสหกรณ์ออมทรัพย์ครูตาก จำกัด</h1>
+        <p class="lead">เรียนรู้การใช้ AI เพื่อช่วยงานเอกสาร วิเคราะห์ข้อมูล สร้างสื่อประชาสัมพันธ์ ถอดเสียงการประชุม และสร้างเสียงประชาสัมพันธ์อย่างมืออาชีพ</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#part1">เริ่มเรียนรู้</a>
+          <a class="btn btn-secondary" href="#prompts">เปิดคลัง Prompt</a>
+          <button class="btn btn-secondary" onclick="window.print()">พิมพ์/บันทึก PDF</button>
+        </div>
+        <div class="meta-grid">
+          <div class="meta-card"><strong>5 Part</strong><span>เรียนเป็นขั้นตอน</span></div>
+          <div class="meta-card"><strong>Workshop</strong><span>ทดลองทำจริง</span></div>
+          <div class="meta-card"><strong>Prompt พร้อมใช้</strong><span>นำกลับไปใช้ต่อได้</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h2>แผนการอบรม</h2>
+        <div class="timeline-mini">
+          <div class="timeline-item"><div class="num">1</div><div><strong>รู้จัก AI</strong><br>เข้าใจ AI และตัวอย่างงานสหกรณ์ที่นำไปใช้ได้</div></div>
+          <div class="timeline-item"><div class="num">2</div><div><strong>เขียน Prompt</strong><br>สั่งงาน AI ให้ได้ผลลัพธ์ตรงใจ</div></div>
+          <div class="timeline-item"><div class="num">3</div><div><strong>NotebookLM</strong><br>วิเคราะห์เอกสาร แผนกลยุทธ์ และรายงานประชุม</div></div>
+          <div class="timeline-item"><div class="num">4</div><div><strong>สร้างสื่อ</strong><br>ข่าวประชาสัมพันธ์ อินโฟกราฟิก และโพสต์ Facebook</div></div>
+          <div class="timeline-item"><div class="num">5</div><div><strong>Vocalog + Google AI Studio</strong><br>ถอดเสียงประชุม สรุปรายงาน และสร้างเสียงประชาสัมพันธ์</div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview">
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Training Overview</div>
+            <h2>เป้าหมายของการอบรม</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="info-card blue"><h4>ลดเวลางานเอกสาร</h4><p>ใช้ AI ช่วยร่างหนังสือ โครงการ รายงาน ข่าวประชาสัมพันธ์ และสรุปประชุม</p></div>
+          <div class="info-card teal"><h4>เพิ่มคุณภาพการสื่อสาร</h4><p>ออกแบบข้อความให้เข้าใจง่าย สุภาพ เป็นทางการ และเหมาะกับสมาชิกสหกรณ์</p></div>
+          <div class="info-card amber"><h4>ต่อยอดใช้ได้จริง</h4><p>มีคลัง Prompt พร้อมใช้สำหรับเจ้าหน้าที่ คณะกรรมการ และฝ่ายประชาสัมพันธ์</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="part1">
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Part 1</div>
+            <h2>AI คืออะไร และช่วยงานสหกรณ์ได้อย่างไร</h2>
+          </div>
+        </div>
+        <p>AI หรือปัญญาประดิษฐ์ คือเทคโนโลยีที่ช่วยอ่าน เขียน วิเคราะห์ สรุป สร้างภาพ สร้างเสียง และช่วยคิดเชิงโครงสร้างได้ เหมาะสำหรับใช้เป็นผู้ช่วยในการทำงานประจำวันของสหกรณ์</p>
+        <div class="grid-2">
+          <div class="info-card blue">
+            <h4>AI ช่วยอะไรได้บ้าง</h4>
+            <ul>
+              <li>ร่างหนังสือราชการ/หนังสือเชิญประชุม</li>
+              <li>สรุปรายงานการประชุม</li>
+              <li>วิเคราะห์ข้อมูลและแผนกลยุทธ์</li>
+              <li>เขียนข่าวประชาสัมพันธ์</li>
+              <li>ออกแบบเนื้อหาอินโฟกราฟิก</li>
+              <li>สร้างคำบรรยายเสียงประชาสัมพันธ์</li>
+            </ul>
+          </div>
+          <div class="info-card amber">
+            <h4>ข้อควรระวัง</h4>
+            <ul>
+              <li>ไม่ควรใส่ข้อมูลส่วนบุคคลหรือข้อมูลลับโดยไม่จำเป็น</li>
+              <li>ควรตรวจสอบความถูกต้องก่อนนำไปใช้จริง</li>
+              <li>AI เป็นผู้ช่วย ไม่ใช่ผู้ตัดสินใจแทนมนุษย์</li>
+              <li>ควรปรับภาษาให้เหมาะกับบริบทของสหกรณ์</li>
+            </ul>
+          </div>
+        </div>
+        <h3>ตัวอย่างงานสหกรณ์ที่ AI ช่วยได้</h3>
+        <table>
+          <thead><tr><th>ประเภทงาน</th><th>ตัวอย่างการใช้ AI</th></tr></thead>
+          <tbody>
+            <tr><td>งานประชุม</td><td>ถอดเสียง สรุปประเด็น มติที่ประชุม และผู้รับผิดชอบ</td></tr>
+            <tr><td>งานโครงการ</td><td>ร่างโครงการ สรุปผลโครงการ และจัดทำรายงาน</td></tr>
+            <tr><td>งานประชาสัมพันธ์</td><td>เขียนข่าว โพสต์ Facebook และเนื้อหาอินโฟกราฟิก</td></tr>
+            <tr><td>งานกลยุทธ์</td><td>วิเคราะห์ SWOT จัดทำเป้าประสงค์ ตัวชี้วัด และแนวทางพัฒนา</td></tr>
+          </tbody>
+        </table>
+        <div class="workshop">
+          <h3>Workshop 1: AI ช่วยงานฉันอะไรได้บ้าง</h3>
+          <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ฉันทำงานในสหกรณ์ออมทรัพย์ครูตาก จำกัด ช่วยแนะนำงานที่ AI สามารถช่วยลดเวลา เพิ่มความถูกต้อง และเพิ่มคุณภาพการบริการสมาชิกได้ โดยแบ่งเป็น งานเอกสาร งานประชุม งานประชาสัมพันธ์ และงานวิเคราะห์ข้อมูล</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="part2">
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Part 2</div>
+            <h2>เทคนิคการเขียน Prompt ให้ AI เข้าใจงานสหกรณ์</h2>
+          </div>
+        </div>
+        <p>Prompt คือคำสั่งที่เราใช้สื่อสารกับ AI หากสั่งงานชัดเจน AI จะตอบได้ตรงเป้าหมายมากขึ้น หลักจำง่ายคือ <strong>R-T-C-F-A</strong></p>
+        <div class="grid-3">
+          <div class="info-card blue"><h4>R: Role</h4><p>กำหนดบทบาท เช่น นักประชาสัมพันธ์ เลขานุการประชุม นักวิเคราะห์แผน</p></div>
+          <div class="info-card teal"><h4>T: Task</h4><p>บอกงานที่ต้องการ เช่น สรุป วิเคราะห์ เขียน ร่าง แปลงเป็นตาราง</p></div>
+          <div class="info-card amber"><h4>C: Context</h4><p>ให้บริบท เช่น ใช้กับสมาชิกสหกรณ์ ครู ผู้เกษียณ คณะกรรมการ</p></div>
+          <div class="info-card purple"><h4>F: Format</h4><p>กำหนดรูปแบบ เช่น ข่าว ตาราง รายงาน 5 ขั้นตอน หรือโพสต์ Facebook</p></div>
+          <div class="info-card blue"><h4>A: Audience</h4><p>ระบุกลุ่มเป้าหมาย เช่น สมาชิกใหม่ สมาชิกทั่วไป เจ้าหน้าที่ หรือผู้บริหาร</p></div>
+          <div class="info-card teal"><h4>Review</h4><p>ขอให้ AI ตรวจภาษา ความถูกต้อง และความเหมาะสมก่อนนำไปใช้</p></div>
+        </div>
+        <h3>เปรียบเทียบ Prompt</h3>
+        <div class="grid-2">
+          <div class="info-card amber"><h4>Prompt ที่ยังไม่ชัด</h4><div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>เขียนข่าวประชาสัมพันธ์ให้หน่อย</pre></div></div>
+          <div class="info-card teal"><h4>Prompt ที่ชัดเจน</h4><div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>คุณคือนักประชาสัมพันธ์ของสหกรณ์ออมทรัพย์ครูตาก จำกัด ช่วยเขียนข่าวประชาสัมพันธ์เชิญชวนสมาชิกเข้าร่วมประชุมใหญ่สามัญประจำปี ใช้ภาษาสุภาพ เป็นทางการ ความยาวไม่เกิน 300 คำ จัดรูปแบบให้นำไปเผยแพร่บน Facebook ได้ทันที</pre></div></div>
+        </div>
+        <div class="workshop">
+          <h3>Workshop 2: ปรับ Prompt ให้ดีขึ้น</h3>
+          <p>ให้ผู้เข้าอบรมเลือกงาน 1 อย่าง แล้วเขียน Prompt โดยใช้สูตร R-T-C-F-A</p>
+          <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ช่วยปรับ Prompt ต่อไปนี้ให้ชัดเจนขึ้น โดยใช้สูตร Role, Task, Context, Format, Audience และให้เหมาะกับงานของสหกรณ์ออมทรัพย์ครูตาก จำกัด
+
+Prompt เดิม: [วาง Prompt ของฉันที่นี่]</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="part3">
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Part 3</div>
+            <h2>วิเคราะห์ข้อมูลและเอกสารด้วย NotebookLM</h2>
+          </div>
+        </div>
+        <p>NotebookLM เหมาะสำหรับการอัปโหลดเอกสาร เช่น รายงานประชุม แผนกลยุทธ์ รายงานประจำปี หรือระเบียบสหกรณ์ แล้วถามตอบหรือสรุปจากเอกสารนั้นโดยตรง</p>
+        <div class="tool-links">
+          <a class="tool-link" href="https://notebooklm.google.com" target="_blank">เปิด NotebookLM</a>
+        </div>
+        <div class="grid-2">
+          <div class="info-card blue"><h4>เอกสารที่เหมาะกับ NotebookLM</h4><ul><li>แผนกลยุทธ์</li><li>รายงานประจำปี</li><li>รายงานการประชุม</li><li>ระเบียบสหกรณ์</li><li>คู่มือการให้บริการสมาชิก</li></ul></div>
+          <div class="info-card teal"><h4>ผลลัพธ์ที่ขอจาก AI ได้</h4><ul><li>สรุปสาระสำคัญ</li><li>วิเคราะห์ SWOT</li><li>สกัดมติที่ประชุม</li><li>จัดทำประเด็นนำเสนอ</li><li>ร่างโครงการตามแผน</li></ul></div>
+        </div>
+        <div class="workshop">
+          <h3>Workshop 3: วิเคราะห์เอกสาร</h3>
+          <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>จากเอกสารที่อัปโหลด ช่วยสรุปสาระสำคัญเป็นภาษาไทยที่เข้าใจง่าย แบ่งเป็น 1) ประเด็นสำคัญ 2) ข้อเสนอแนะ 3) สิ่งที่ควรดำเนินการต่อ 4) ผู้เกี่ยวข้อง และ 5) สรุปสำหรับผู้บริหารไม่เกิน 10 บรรทัด</pre></div>
+          <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>จากแผนกลยุทธ์ที่อัปโหลด ช่วยวิเคราะห์ SWOT ของสหกรณ์ พร้อมเสนอแนวทางพัฒนา 5 ข้อ และแปลงเป็นตารางที่มีคอลัมน์: ประเด็น, หลักฐานจากเอกสาร, แนวทางดำเนินการ, ผู้รับผิดชอบ</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="part4">
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Part 4</div>
+            <h2>สร้างสื่อประชาสัมพันธ์ด้วย ChatGPT</h2>
+          </div>
+        </div>
+        <p>ChatGPT สามารถช่วยคิดเนื้อหา สโลแกน ข้อความประชาสัมพันธ์ ข่าว โพสต์ Facebook และโครงสร้างอินโฟกราฟิก จากนั้นนำไปจัดหน้าใน Canva ได้</p>
+        <div class="tool-links">
+          <a class="tool-link" href="https://chatgpt.com" target="_blank">เปิด ChatGPT</a>
+          <a class="tool-link" href="https://www.canva.com" target="_blank">เปิด Canva</a>
+        </div>
+        <div class="grid-3">
+          <div class="info-card blue"><h4>อินโฟกราฟิก</h4><p>ขั้นตอนการกู้เงิน ขั้นตอนสมัครสมาชิก เอกสารที่ต้องใช้</p></div>
+          <div class="info-card teal"><h4>ข่าวประชาสัมพันธ์</h4><p>กิจกรรม ประชุมใหญ่ เงินปันผล โครงการใหม่</p></div>
+          <div class="info-card amber"><h4>โพสต์ Facebook</h4><p>ข้อความสั้น เข้าใจง่าย พร้อมแฮชแท็กและคำเชิญชวน</p></div>
+        </div>
+        <div class="workshop">
+          <h3>Workshop 4: สร้างสื่อประชาสัมพันธ์</h3>
+          <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ออกแบบเนื้อหาอินโฟกราฟิกเรื่อง “ขั้นตอนการสมัครสมาชิกสหกรณ์ออมทรัพย์ครูตาก จำกัด” ให้เข้าใจง่าย ภายใน 5 ขั้นตอน ใช้ภาษาสุภาพ เป็นทางการ เหมาะสำหรับสมาชิกใหม่ และแนะนำหัวข้อย่อย ข้อความสั้น และไอเดียภาพประกอบแต่ละขั้นตอน</pre></div>
+          <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>เขียนข่าวประชาสัมพันธ์เรื่อง [ชื่อกิจกรรม/โครงการ] ของสหกรณ์ออมทรัพย์ครูตาก จำกัด ใช้ภาษาทางการ กระชับ น่าเชื่อถือ มีหัวข้อข่าว ย่อหน้าเปิด รายละเอียดกิจกรรม ประโยชน์ต่อสมาชิก และข้อความปิดท้ายสำหรับเผยแพร่บนเว็บไซต์หรือ Facebook</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="part5">
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Part 5</div>
+            <h2>ถอดเสียงการประชุมด้วย Vocalog และสร้างเสียง AI ด้วย Google AI Studio</h2>
+          </div>
+        </div>
+        <p>ในงานสหกรณ์ การประชุมเป็นงานสำคัญและใช้เวลามาก เครื่องมือ AI สามารถช่วยถอดเสียงจากไฟล์ประชุม สรุปประเด็นสำคัญ จัดทำรายงานการประชุม และสร้างเสียงประชาสัมพันธ์สำหรับแจ้งข่าวแก่สมาชิกได้</p>
+        <div class="tool-links">
+          <a class="tool-link" href="https://vocalog.visai.ai/th" target="_blank">เปิด Vocalog สำหรับถอดเสียง</a>
+          <a class="tool-link" href="https://aistudio.google.com" target="_blank">เปิด Google AI Studio สำหรับสร้างเสียง</a>
+        </div>
+        <div class="grid-2">
+          <div class="info-card blue">
+            <h4>Vocalog: ถอดเสียงการประชุม</h4>
+            <ul>
+              <li>อัปโหลดไฟล์เสียงหรือวิดีโอการประชุม</li>
+              <li>แปลงเสียงพูดเป็นข้อความ</li>
+              <li>นำข้อความไปให้ ChatGPT ช่วยสรุป</li>
+              <li>จัดทำรายงานประชุม มติ และงานที่ต้องติดตาม</li>
+            </ul>
+          </div>
+          <div class="info-card teal">
+            <h4>Google AI Studio: สร้างเสียง AI</h4>
+            <ul>
+              <li>เขียนสคริปต์ประกาศหรือประชาสัมพันธ์</li>
+              <li>กำหนดน้ำเสียงให้สุภาพ อบอุ่น เป็นทางการ</li>
+              <li>สร้างเสียงอ่านสำหรับคลิปหรือประกาศ</li>
+              <li>ใช้ประกอบสื่อประชาสัมพันธ์ของสหกรณ์</li>
+            </ul>
+          </div>
+        </div>
+        <div class="workshop">
+          <h3>Workshop 5.1: ถอดเสียงประชุมด้วย Vocalog</h3>
+          <p>ขั้นตอนฝึกปฏิบัติ: อัปโหลดไฟล์เสียงประชุม → ดาวน์โหลดข้อความถอดเสียง → นำข้อความมาวางใน Prompt เพื่อสรุปรายงานประชุม</p>
+          <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>จากข้อความถอดเสียงการประชุมต่อไปนี้ ช่วยจัดทำรายงานการประชุมอย่างเป็นทางการ สำหรับสหกรณ์ออมทรัพย์ครูตาก จำกัด โดยจัดรูปแบบดังนี้
+
+1. ชื่อการประชุม
+2. วัน เวลา และสถานที่
+3. ผู้เข้าร่วมประชุม
+4. ระเบียบวาระการประชุม
+5. สาระสำคัญแต่ละวาระ
+6. มติที่ประชุม
+7. ผู้รับผิดชอบ
+8. กำหนดดำเนินการ
+9. สรุปสำหรับผู้บริหารไม่เกิน 10 บรรทัด
+
+ข้อความถอดเสียง:
+[วางข้อความถอดเสียงจาก Vocalog ที่นี่]</pre></div>
+          <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ช่วยตรวจและเรียบเรียงข้อความถอดเสียงการประชุมต่อไปนี้ให้เป็นภาษาเขียนที่อ่านง่าย สุภาพ เป็นทางการ โดยคงสาระสำคัญเดิมไว้ และจัดย่อหน้าให้เหมาะสำหรับนำไปใช้ประกอบรายงานการประชุม
+
+ข้อความถอดเสียง:
+[วางข้อความที่นี่]</pre></div>
+        </div>
+        <div class="workshop">
+          <h3>Workshop 5.2: สร้างเสียงประชาสัมพันธ์ด้วย Google AI Studio</h3>
+          <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>เขียนสคริปต์เสียงประชาสัมพันธ์สำหรับสหกรณ์ออมทรัพย์ครูตาก จำกัด เรื่อง [หัวข้อประชาสัมพันธ์] ความยาวประมาณ 30 วินาที ใช้น้ำเสียงสุภาพ อบอุ่น เป็นทางการ เข้าใจง่าย เหมาะสำหรับสมาชิกทุกช่วงวัย และมีประโยคปิดท้ายที่เชิญชวนให้ติดตามข่าวสารจากสหกรณ์</pre></div>
+          <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ช่วยปรับสคริปต์ต่อไปนี้ให้เหมาะสำหรับนำไปสร้างเสียง AI ใน Google AI Studio โดยใช้ประโยคสั้น ชัดเจน เว้นจังหวะการพูดอย่างเป็นธรรมชาติ น้ำเสียงสุภาพและน่าเชื่อถือ
+
+สคริปต์เดิม:
+[วางสคริปต์ที่นี่]</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prompts">
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Prompt Library</div>
+            <h2>คลัง Prompt สำเร็จรูปสำหรับงานสหกรณ์</h2>
+          </div>
+        </div>
+        <div class="prompt-library">
+          <div class="info-card blue">
+            <h4>1. ร่างหนังสือเชิญประชุม</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>คุณคือเจ้าหน้าที่ธุรการของสหกรณ์ออมทรัพย์ครูตาก จำกัด ช่วยร่างหนังสือเชิญประชุมเรื่อง [หัวข้อประชุม] ถึง [กลุ่มเป้าหมาย] ใช้ภาษาราชการ สุภาพ เป็นทางการ ระบุวัน เวลา สถานที่ วัตถุประสงค์ ระเบียบวาระโดยย่อ และเอกสารแนบ</pre></div>
+          </div>
+          <div class="info-card teal">
+            <h4>2. ร่างระเบียบวาระประชุม</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ช่วยจัดทำระเบียบวาระการประชุมเรื่อง [ชื่อการประชุม] สำหรับสหกรณ์ออมทรัพย์ครูตาก จำกัด โดยแบ่งเป็น วาระที่ 1 เรื่องประธานแจ้งให้ทราบ วาระที่ 2 รับรองรายงานประชุม วาระที่ 3 เรื่องสืบเนื่อง วาระที่ 4 เรื่องเสนอเพื่อพิจารณา วาระที่ 5 เรื่องอื่น ๆ พร้อมรายละเอียดแต่ละวาระอย่างกระชับ</pre></div>
+          </div>
+          <div class="info-card amber">
+            <h4>3. สรุปมติที่ประชุม</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ช่วยสรุปมติที่ประชุมจากข้อความต่อไปนี้ โดยจัดเป็นตาราง คอลัมน์: วาระ, ประเด็นสำคัญ, มติที่ประชุม, ผู้รับผิดชอบ, กำหนดดำเนินการ, หมายเหตุ
+
+ข้อความ:
+[วางข้อความที่นี่]</pre></div>
+          </div>
+          <div class="info-card purple">
+            <h4>4. สรุปรายงานประชุมแบบผู้บริหาร</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>จากรายงานการประชุมต่อไปนี้ ช่วยสรุปสำหรับผู้บริหารไม่เกิน 1 หน้า โดยแบ่งเป็น ประเด็นสำคัญ มติที่ต้องดำเนินการ เรื่องเร่งด่วน ความเสี่ยงที่ควรติดตาม และข้อเสนอแนะเชิงบริหาร
+
+ข้อความ:
+[วางข้อความที่นี่]</pre></div>
+          </div>
+          <div class="info-card blue">
+            <h4>5. ร่างโครงการ</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>คุณคือนักวางแผนโครงการของสหกรณ์ ช่วยร่างโครงการเรื่อง [ชื่อโครงการ] โดยมีหัวข้อ หลักการและเหตุผล วัตถุประสงค์ เป้าหมาย กลุ่มเป้าหมาย วิธีดำเนินการ งบประมาณ ระยะเวลา ผู้รับผิดชอบ ผลที่คาดว่าจะได้รับ และตัวชี้วัดความสำเร็จ</pre></div>
+          </div>
+          <div class="info-card teal">
+            <h4>6. สรุปผลโครงการ</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ช่วยเขียนรายงานสรุปผลโครงการ [ชื่อโครงการ] จากข้อมูลต่อไปนี้ โดยจัดทำเป็นภาษาทางการ ประกอบด้วย ผลการดำเนินงาน ผลสำเร็จตามวัตถุประสงค์ ปัญหาอุปสรรค ข้อเสนอแนะ และแนวทางพัฒนาครั้งต่อไป
+
+ข้อมูล:
+[วางข้อมูลที่นี่]</pre></div>
+          </div>
+          <div class="info-card amber">
+            <h4>7. วิเคราะห์ SWOT</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>จากข้อมูลหรือเอกสารต่อไปนี้ ช่วยวิเคราะห์ SWOT ของสหกรณ์ออมทรัพย์ครูตาก จำกัด โดยจัดเป็นตาราง จุดแข็ง จุดอ่อน โอกาส อุปสรรค พร้อมข้อเสนอแนะเชิงกลยุทธ์ 5 ข้อ
+
+ข้อมูล:
+[วางข้อมูลที่นี่]</pre></div>
+          </div>
+          <div class="info-card purple">
+            <h4>8. จัดทำแผนกลยุทธ์ 3 ปี</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>จากข้อมูลต่อไปนี้ ช่วยจัดทำร่างแผนกลยุทธ์ระยะ 3 ปี สำหรับสหกรณ์ออมทรัพย์ครูตาก จำกัด โดยประกอบด้วย วิสัยทัศน์ พันธกิจ เป้าประสงค์ กลยุทธ์ โครงการสำคัญ ตัวชี้วัด และผู้รับผิดชอบ
+
+ข้อมูล:
+[วางข้อมูลที่นี่]</pre></div>
+          </div>
+          <div class="info-card blue">
+            <h4>9. วิเคราะห์ความเสี่ยง</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ช่วยวิเคราะห์ความเสี่ยงของสหกรณ์ในหัวข้อ [หัวข้อ] โดยแบ่งเป็น ความเสี่ยงด้านการเงิน ด้านสมาชิก ด้านการบริหาร ด้านเทคโนโลยี และด้านภาพลักษณ์ พร้อมระดับความเสี่ยง ผลกระทบ และแนวทางป้องกัน</pre></div>
+          </div>
+          <div class="info-card teal">
+            <h4>10. ข่าวประชาสัมพันธ์</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>คุณคือนักประชาสัมพันธ์ของสหกรณ์ออมทรัพย์ครูตาก จำกัด ช่วยเขียนข่าวประชาสัมพันธ์เรื่อง [หัวข้อ] ใช้ภาษาทางการ กระชับ น่าเชื่อถือ มีหัวข้อข่าว ย่อหน้าเปิด รายละเอียดกิจกรรม ประโยชน์ต่อสมาชิก และข้อความปิดท้ายสำหรับเผยแพร่บนเว็บไซต์หรือ Facebook</pre></div>
+          </div>
+          <div class="info-card amber">
+            <h4>11. โพสต์ Facebook</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ช่วยเขียนโพสต์ Facebook ประชาสัมพันธ์เรื่อง [หัวข้อ] สำหรับสมาชิกสหกรณ์ออมทรัพย์ครูตาก จำกัด ใช้น้ำเสียงสุภาพ เป็นกันเอง น่าเชื่อถือ มี Emoji พอเหมาะ มี Call to Action และ Hashtag 3-5 รายการ</pre></div>
+          </div>
+          <div class="info-card purple">
+            <h4>12. อินโฟกราฟิกขั้นตอนการกู้</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ออกแบบเนื้อหาอินโฟกราฟิกเรื่อง “ขั้นตอนการกู้เงิน” สำหรับสมาชิกสหกรณ์ออมทรัพย์ครูตาก จำกัด ให้เข้าใจง่าย ภายใน 5 ขั้นตอน ระบุหัวข้อสั้น ข้อความประกอบ ไอเดียไอคอน และคำเตือนเรื่องการเตรียมเอกสาร</pre></div>
+          </div>
+          <div class="info-card blue">
+            <h4>13. อินโฟกราฟิกสมัครสมาชิก</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ออกแบบเนื้อหาอินโฟกราฟิกเรื่อง “ขั้นตอนการสมัครสมาชิกสหกรณ์” ให้เข้าใจง่าย เหมาะสำหรับสมาชิกใหม่ แบ่งเป็น 5 ขั้นตอน พร้อมรายการเอกสารที่ต้องเตรียม ข้อควรรู้ และข้อความปิดท้ายเชิญชวนให้ติดต่อสหกรณ์</pre></div>
+          </div>
+          <div class="info-card teal">
+            <h4>14. สร้าง FAQ สมาชิก</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ช่วยสร้างคำถามที่พบบ่อย FAQ สำหรับสมาชิกสหกรณ์ออมทรัพย์ครูตาก จำกัด เรื่อง [หัวข้อ] จำนวน 10 ข้อ พร้อมคำตอบที่เข้าใจง่าย สุภาพ เป็นทางการ และเหมาะสำหรับเผยแพร่บนเว็บไซต์</pre></div>
+          </div>
+          <div class="info-card amber">
+            <h4>15. คู่มือสมาชิกใหม่</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ช่วยจัดทำคู่มือสมาชิกใหม่ของสหกรณ์ออมทรัพย์ครูตาก จำกัด โดยอธิบายเรื่อง การสมัครสมาชิก การฝากเงิน การกู้เงิน สิทธิประโยชน์ ช่องทางติดต่อ และข้อควรปฏิบัติ ใช้ภาษาง่าย เป็นมิตร และจัดหัวข้อให้อ่านสะดวก</pre></div>
+          </div>
+          <div class="info-card purple">
+            <h4>16. ตอบคำถามสมาชิก</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>คุณคือเจ้าหน้าที่บริการสมาชิกของสหกรณ์ออมทรัพย์ครูตาก จำกัด ช่วยตอบคำถามต่อไปนี้ด้วยภาษาสุภาพ เข้าใจง่าย เป็นทางการ และหากข้อมูลไม่เพียงพอ ให้แนะนำว่าสมาชิกควรติดต่อเจ้าหน้าที่ฝ่ายใด
+
+คำถามสมาชิก:
+[วางคำถามที่นี่]</pre></div>
+          </div>
+          <div class="info-card blue">
+            <h4>17. วิเคราะห์แนวโน้มสินเชื่อ</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>จากข้อมูลสินเชื่อต่อไปนี้ ช่วยวิเคราะห์แนวโน้มการกู้ กลุ่มสมาชิกที่กู้มากที่สุด จุดที่ควรเฝ้าระวัง ความเสี่ยงที่อาจเกิดขึ้น และข้อเสนอแนะเชิงบริหาร โดยสรุปเป็นตารางและภาษาที่ผู้บริหารเข้าใจง่าย
+
+ข้อมูล:
+[วางข้อมูลที่นี่]</pre></div>
+          </div>
+          <div class="info-card teal">
+            <h4>18. สรุปรายงานการเงิน</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>จากรายงานการเงินต่อไปนี้ ช่วยสรุปสาระสำคัญสำหรับคณะกรรมการ โดยแบ่งเป็น รายรับ รายจ่าย กำไรสุทธิ ประเด็นที่ควรเฝ้าระวัง จุดแข็งทางการเงิน และข้อเสนอแนะสำหรับการตัดสินใจ
+
+ข้อมูล:
+[วางข้อมูลที่นี่]</pre></div>
+          </div>
+          <div class="info-card amber">
+            <h4>19. สคริปต์เสียง 30 วินาที</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ช่วยเขียนสคริปต์เสียงประชาสัมพันธ์เรื่อง [หัวข้อ] สำหรับสหกรณ์ออมทรัพย์ครูตาก จำกัด ความยาวประมาณ 30 วินาที น้ำเสียงสุภาพ อบอุ่น เป็นทางการ เหมาะสำหรับนำไปสร้างเสียง AI ด้วย Google AI Studio</pre></div>
+          </div>
+          <div class="info-card purple">
+            <h4>20. ปรับสคริปต์สำหรับเสียง AI</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ช่วยปรับสคริปต์ต่อไปนี้ให้เหมาะกับการสร้างเสียง AI โดยใช้ประโยคสั้น ชัดเจน เว้นจังหวะธรรมชาติ ระบุจุดหยุดหายใจด้วยเครื่องหมายวรรคตอน และคงน้ำเสียงสุภาพ น่าเชื่อถือ
+
+สคริปต์เดิม:
+[วางสคริปต์ที่นี่]</pre></div>
+          </div>
+          <div class="info-card blue">
+            <h4>21. ตรวจภาษาให้เป็นทางการ</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ช่วยปรับข้อความต่อไปนี้ให้เป็นภาษาทางการ สุภาพ กระชับ เหมาะสำหรับสหกรณ์ออมทรัพย์ครูตาก จำกัด โดยคงความหมายเดิมไว้ และเสนอหัวข้อเรื่องที่เหมาะสม 3 แบบ
+
+ข้อความเดิม:
+[วางข้อความที่นี่]</pre></div>
+          </div>
+          <div class="info-card teal">
+            <h4>22. สรุปเอกสาร 1 หน้า</h4>
+            <div class="prompt-box"><button class="copy-btn">คัดลอก</button><pre>ช่วยสรุปเอกสารต่อไปนี้ให้เหลือ 1 หน้า สำหรับใช้รายงานต่อผู้บริหาร โดยแบ่งเป็น ที่มา ประเด็นสำคัญ ข้อมูลสนับสนุน ข้อเสนอแนะ และสิ่งที่ต้องตัดสินใจ
+
+ข้อความ/เอกสาร:
+[วางข้อความที่นี่]</pre></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>AI เพื่อเพิ่มประสิทธิภาพงานสหกรณ์ออมทรัพย์ครูตาก จำกัด</strong></p>
+    <p>เว็บไซต์ประกอบการอบรมเชิงปฏิบัติการ | ใช้เพื่อการเรียนรู้และฝึกปฏิบัติจริง</p>
+  </footer>
+
+  <button class="top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(button => {
+      button.addEventListener('click', async () => {
+        const text = button.parentElement.querySelector('pre').innerText;
+        try {
+          await navigator.clipboard.writeText(text);
+          const oldText = button.innerText;
+          button.innerText = 'คัดลอกแล้ว';
+          setTimeout(() => button.innerText = oldText, 1200);
+        } catch (err) {
+          alert('ไม่สามารถคัดลอกได้ กรุณาลากคลุมข้อความแล้วคัดลอกเอง');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
